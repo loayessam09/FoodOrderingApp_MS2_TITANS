@@ -1,4 +1,4 @@
-package com.example.application
+package com.example.application.buyer
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

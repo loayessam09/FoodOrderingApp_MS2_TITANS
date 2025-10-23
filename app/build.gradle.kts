@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.application"
+    namespace = "com.example.application.buyer"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.application"
+        applicationId = "com.example.application.buyer"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -58,4 +58,12 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+// ... inside dependencies block
+    implementation("com.amazonaws:aws-android-sdk-core:2.46.0")
+    implementation("com.amazonaws:aws-android-sdk-s3:2.46.0")
+    implementation("com.github.bumptech.glide:glide:4.15.1")
+    kapt("com.github.bumptech.glide:compiler:4.15.1")
+
+
 }
