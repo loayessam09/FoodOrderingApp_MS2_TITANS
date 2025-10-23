@@ -16,7 +16,14 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        buildConfigField("String", "AWS_ACCESS_KEY", "\"${project.properties["AWS_ACCESS_KEY"] ?: ""}\"")
+        buildConfigField("String", "AWS_SECRET_KEY", "\"${project.properties["AWS_SECRET_KEY"] ?: ""}\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
@@ -28,10 +35,13 @@ android {
             )
         }
     }
+
+    // FIX: Merged the two compileOptions blocks into one
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     kotlinOptions {
         jvmTarget = "11"
     }
@@ -46,11 +56,9 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
 
     // Import the Firebase BoM (Bill of Materials)
-    // This manages the versions of all Firebase libraries for you.
     implementation(platform(libs.firebase.bom))
 
     // Add the Firebase dependencies you need WITHOUT specifying versions.
-    // The BoM handles this. Note the use of .ktx libraries for Kotlin extensions.
     implementation(libs.firebase.auth.ktx)
     implementation(libs.firebase.database.ktx)
 
@@ -59,11 +67,9 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-// ... inside dependencies block
+    // Other dependencies
     implementation("com.amazonaws:aws-android-sdk-core:2.46.0")
     implementation("com.amazonaws:aws-android-sdk-s3:2.46.0")
     implementation("com.github.bumptech.glide:glide:4.15.1")
     kapt("com.github.bumptech.glide:compiler:4.15.1")
-
-
 }

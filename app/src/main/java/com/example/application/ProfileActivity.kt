@@ -32,8 +32,9 @@ class ProfileActivity : AppCompatActivity() {
     private lateinit var database: DatabaseReference
 
     // 🔐 AWS S3 Configuration (for testing only)
-    private val awsAccessKey = "AKIA6GUTHW7WVI6PAE43"
-    private val awsSecretKey = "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"
+    private val awsAccessKey = BuildConfig.AWS_ACCESS_KEY
+    private val awsSecretKey = BuildConfig.AWS_SECRET_KEY
+
     private val bucketName = "titansbkt"
     private val region = Regions.EU_NORTH_1
 
